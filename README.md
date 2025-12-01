@@ -1,6 +1,6 @@
-# Giga LMS
+# Bobbocorp LMS
 
-Giga LMS is a learning management system built with Rails 7 and now converted to rails 8 (more or less).  
+Bobbocorp LMS is a learning management system built with Rails 7 and now converted to rails 8 (more or less).  
 It is a personal project designed to explore how a scalable LMS can be structured
 
 The platform currently supports:
@@ -91,7 +91,7 @@ bin/rails test
 - Management tools for instructors and admins
 
 ### Rich Lesson Content
-- Video embeds
+- Video embeds - (exists but only for links)
 - Code examples with copy button
 - Support for images, attachments and galleries
 
@@ -108,7 +108,7 @@ bin/rails test
 
 ## Design Philosophy
 
-Giga LMS is built with the following principles:
+Bobbocorp LMS is built with the following principles:
 
 - Readable and maintainable code
 - Rails-first approach, preferring convention over complexity
