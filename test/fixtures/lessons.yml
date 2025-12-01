@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  description: Lesson one description
+  course: one
+  chapter: one
+  position: 1
+
+two:
+  title: MyString
+  description: Lesson two description
+  course: two
+  chapter: two
+  position: 1

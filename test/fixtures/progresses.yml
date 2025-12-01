@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  lesson: one
+  completed: false
+  completed_at: 2025-04-16 16:50:15
+
+two:
+  user: two
+  lesson: two
+  completed: false
+  completed_at: 2025-04-16 16:50:15

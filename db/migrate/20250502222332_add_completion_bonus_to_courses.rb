@@ -1,0 +1,5 @@
+class AddCompletionBonusToCourses < ActiveRecord::Migration[8.0]
+  def change
+    add_column :courses, :completion_bonus, :integer, default: 50, null: false
+  end
+end

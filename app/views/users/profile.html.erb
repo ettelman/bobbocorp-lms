@@ -1,0 +1,261 @@
+<div class="bg-gray-900 min-h-screen pb-12">
+  <!-- Hero Section with Gradient Background -->
+  <div class="relative bg-gradient-to-r from-purple-900 to-indigo-900 mb-8">
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
+      <h1 class="text-4xl font-extrabold text-white tracking-tight sm:text-5xl mb-2">
+        My Profile
+      </h1>
+      <p class="text-xl text-gray-300">
+        Manage your account information and track your progress
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Left Sidebar with User Info -->
+      <div class="lg:col-span-1">
+        <!-- Profile Card -->
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 shadow-lg mb-6">
+          <!-- User Avatar and Basic Info -->
+          <div class="flex flex-col items-center text-center mb-6">
+            <% if @user.avatar.attached? %>
+              <%= image_tag @user.avatar.variant(resize_to_fill: [150, 150]), class: "rounded-full w-32 h-32 object-cover border-2 border-gray-700 mb-4" %>
+            <% else %>
+              <div class="relative inline-flex items-center justify-center w-32 h-32 overflow-hidden bg-gray-700 rounded-full mb-4">
+                <span class="font-medium text-gray-300 text-5xl"><%= @user.email[0..1].upcase %></span>
+              </div>
+            <% end %>
+            
+            <h2 class="text-xl font-bold text-white"><%= @user.name %></h2>
+            <p class="text-gray-400 text-sm mt-1"><%= @user.email %></p>
+            
+            <!-- Points Display -->
+            <div class="flex items-center mt-3">
+              <div class="flex items-center bg-blue-900/50 rounded-full py-1 px-3">
+                <svg class="w-4 h-4 mr-1 text-blue-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" clip-rule="evenodd" fill-rule="evenodd"></path>
+                </svg>
+                <span class="text-blue-300 font-semibold"><%= @user.points || 0 %> points</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Account Details -->
+          <div class="border-t border-gray-700 pt-6">
+            <h3 class="text-lg font-medium text-white mb-4">Account Details</h3>
+            <div class="space-y-3">
+              <div>
+                <p class="text-sm text-gray-400">Member since</p>
+                <p class="text-white"><%= @user.created_at.strftime("%B %d, %Y") %></p>
+              </div>
+              
+              <div>
+                <p class="text-sm text-gray-400">Enrolled courses</p>
+                <p class="text-white"><%= @user.enrolled_courses_count rescue 0 %></p>
+              </div>
+              
+              <div>
+                <p class="text-sm text-gray-400">Completed courses</p>
+                <p class="text-white"><%= @completed_courses || 0 %></p>
+              </div>
+              
+              <div>
+                <p class="text-sm text-gray-400">Achievements</p>
+                <p class="text-white"><%= @total_achievements || 0 %></p>
+              </div>
+              
+              <% if @user.respond_to?(:instructor?) && @user.instructor? %>
+                <div>
+                  <p class="text-sm text-gray-400">Role</p>
+                  <p class="text-white">
+                    <span class="inline-flex items-center bg-green-900/50 text-green-400 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                      <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                      </svg>
+                      Instructor
+                    </span>
+                  </p>
+                </div>
+              <% end %>
+            </div>
+          </div>
+          
+          <!-- Edit Profile Button -->
+          <div class="mt-6">
+            <%= link_to edit_user_registration_path, class: "w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-900 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center justify-center" do %>
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+              </svg>
+              Edit Profile
+            <% end %>
+          </div>
+        </div>
+        
+        <!-- Quick Links Card -->
+        <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden shadow-lg">
+          <div class="p-6">
+            <h3 class="text-lg font-medium text-white mb-4">Quick Links</h3>
+            <nav class="space-y-2">
+              <%= link_to user_dashboard_path, class: "flex items-center px-3 py-2 text-white rounded-lg hover:bg-gray-700" do %>
+                <svg class="w-5 h-5 mr-3 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                </svg>
+                Dashboard
+              <% end %>
+              
+              <%= link_to courses_path, class: "flex items-center px-3 py-2 text-white rounded-lg hover:bg-gray-700" do %>
+                <svg class="w-5 h-5 mr-3 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"></path>
+                </svg>
+                Courses
+              <% end %>
+              
+              <% if @user.respond_to?(:instructor?) && @user.instructor? %>
+                <%= link_to courses_path, class: "flex items-center px-3 py-2 text-white rounded-lg hover:bg-gray-700" do %>
+                  <svg class="w-5 h-5 mr-3 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
+                  </svg>
+                  My Courses
+                <% end %>
+              <% end %>
+            </nav>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Content Area -->
+      <div class="lg:col-span-2">
+        <!-- Recent Activity -->
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 shadow-lg mb-6">
+          <h3 class="text-lg font-medium text-white mb-6">Recent Activity</h3>
+          
+          <% if @recent_activities&.any? %>
+            <div class="space-y-4">
+              <% @recent_activities.each do |activity| %>
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <span class="flex h-8 w-8 rounded-full bg-blue-900/50 text-blue-400 items-center justify-center">
+                      <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+                      </svg>
+                    </span>
+                  </div>
+                  <div class="ml-4">
+                    <p class="text-sm font-medium text-white"><%= activity.description %></p>
+                    <p class="text-sm text-gray-400"><%= time_ago_in_words(activity.created_at) %> ago</p>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="bg-gray-700/50 border border-gray-600 rounded-lg p-6 text-center">
+              <svg class="mx-auto h-10 w-10 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <h3 class="mt-2 text-sm font-medium text-white">No activity yet</h3>
+              <p class="mt-1 text-sm text-gray-400">Start enrolling in courses to track your activity.</p>
+            </div>
+          <% end %>
+        </div>
+        
+        <!-- Achievements -->
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 shadow-lg">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-lg font-medium text-white">Achievements</h3>
+            <span class="text-sm text-gray-400"><%= @total_achievements || 0 %> earned</span>
+          </div>
+          
+          <% if @user_achievements&.any? %>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <% @user_achievements.each do |ua| %>
+                <div class="bg-gray-700 border border-gray-600 rounded-lg p-4 text-center">
+                  <div class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-blue-900/50 text-blue-400 mb-3">
+                    <% if ua.achievement.icon.present? %>
+                      <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <% case ua.achievement.icon %>
+                        <% when 'graduation-cap' %>
+                          <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"></path>
+                        <% when 'award' %>
+                          <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        <% when 'crown' %>
+                          <path fill-rule="evenodd" d="M17.72 5.011C18.126 4.391 17.5 3 16.75 3c-1.6 0-1.72 1.341-2.77 2.011l-.87.512-.81-.512C11.28 4.341 10.82 3 9.25 3c-.75 0-1.376 1.391-.97 2.011l4.264 10C12.762 16.467 13.779 17 15 17s2.238-.532 2.456-1.989l4.264-10z" clip-rule="evenodd"></path>
+                        <% when 'book' %>
+                          <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                        <% when 'books' %>
+                          <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"></path>
+                        <% when 'pencil' %>
+                          <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
+                        <% when 'lightbulb' %>
+                          <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path>
+                        <% when 'brain' %>
+                          <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"></path>
+                          <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"></path>
+                        <% when 'compass' %>
+                          <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                        <% when 'rocket' %>
+                          <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z"></path>
+                        <% else %>
+                          <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        <% end %>
+                      </svg>
+                    <% else %>
+                      <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                      </svg>
+                    <% end %>
+                  </div>
+                  <h4 class="text-white font-medium text-sm"><%= ua.achievement.name %></h4>
+                  <p class="text-xs text-gray-400 mt-1"><%= ua.achievement.description %></p>
+                  <div class="mt-2 flex justify-center">
+                    <span class="bg-blue-900/30 text-blue-400 text-xs font-medium px-2 py-0.5 rounded-full">
+                      +<%= ua.achievement.points %> points
+                    </span>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <!-- Placeholder achievements -->
+              <div class="bg-gray-700/50 border border-gray-600 rounded-lg p-4 text-center opacity-50">
+                <div class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gray-600 text-gray-400 mb-3">
+                  <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+                <h4 class="text-white font-medium text-sm">First Course</h4>
+                <p class="text-xs text-gray-400 mt-1">Enroll in your first course</p>
+              </div>
+              
+              <div class="bg-gray-700/50 border border-gray-600 rounded-lg p-4 text-center opacity-50">
+                <div class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gray-600 text-gray-400 mb-3">
+                  <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                  </svg>
+                </div>
+                <h4 class="text-white font-medium text-sm">First Chapter</h4>
+                <p class="text-xs text-gray-400 mt-1">Complete your first chapter</p>
+              </div>
+              
+              <div class="bg-gray-700/50 border border-gray-600 rounded-lg p-4 text-center opacity-50">
+                <div class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gray-600 text-gray-400 mb-3">
+                  <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"></path>
+                  </svg>
+                </div>
+                <h4 class="text-white font-medium text-sm">Course Graduate</h4>
+                <p class="text-xs text-gray-400 mt-1">Complete your first course</p>
+              </div>
+            </div>
+            
+            <div class="mt-6 text-center">
+              <p class="text-sm text-gray-400">Complete courses to unlock achievements and earn points!</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

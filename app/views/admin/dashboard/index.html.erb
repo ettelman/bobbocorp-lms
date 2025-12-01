@@ -1,0 +1,246 @@
+<div class="p-4 bg-white rounded-lg shadow dark:bg-gray-800">
+  <div class="mb-4">
+    <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Dashboard</h1>
+    <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400">Monitor your platform's performance and activity</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid w-full grid-cols-1 gap-4 xl:grid-cols-2 2xl:grid-cols-4">
+    <!-- Users card -->
+    <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm dark:border-gray-700 sm:p-6 dark:bg-gray-800">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-normal text-gray-500 dark:text-gray-400">Total Users</h3>
+          <span class="text-2xl font-bold leading-none text-gray-900 sm:text-3xl dark:text-white"><%= User.count rescue 0 %></span>
+        </div>
+        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900">
+          <svg class="w-6 h-6 text-blue-600 dark:text-blue-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-6">
+        <%= link_to admin_users_path, class: "inline-flex items-center text-sm font-medium text-blue-600 hover:underline dark:text-blue-500" do %>
+          View all users
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Courses card -->
+    <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm dark:border-gray-700 sm:p-6 dark:bg-gray-800">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-normal text-gray-500 dark:text-gray-400">Total Courses</h3>
+          <span class="text-2xl font-bold leading-none text-gray-900 sm:text-3xl dark:text-white"><%= Course.count rescue 0 %></span>
+        </div>
+        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-green-100 dark:bg-green-900">
+          <svg class="w-6 h-6 text-green-600 dark:text-green-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-6">
+        <%= link_to courses_path, class: "inline-flex items-center text-sm font-medium text-green-600 hover:underline dark:text-green-500" do %>
+          View all courses
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Enrollments card -->
+    <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm dark:border-gray-700 sm:p-6 dark:bg-gray-800">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-normal text-gray-500 dark:text-gray-400">Total Enrollments</h3>
+          <span class="text-2xl font-bold leading-none text-gray-900 sm:text-3xl dark:text-white"><%= Enrollment.count rescue 0 %></span>
+        </div>
+        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900">
+          <svg class="w-6 h-6 text-purple-600 dark:text-purple-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-6">
+        <%= link_to admin_enrollments_path, class: "inline-flex items-center text-sm font-medium text-purple-600 hover:underline dark:text-purple-500" do %>
+          Manage enrollments
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Completions card -->
+    <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm dark:border-gray-700 sm:p-6 dark:bg-gray-800">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-normal text-gray-500 dark:text-gray-400">Lessons Completed</h3>
+          <span class="text-2xl font-bold leading-none text-gray-900 sm:text-3xl dark:text-white"><%= defined?(CompletedLesson) ? CompletedLesson.count : 0 rescue 0 %></span>
+        </div>
+        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-900">
+          <svg class="w-6 h-6 text-orange-600 dark:text-orange-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="mt-6">
+        <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
+          <% 
+            # This calculation was incorrect - we can't multiply enrollment_count by lesson_count
+            # because not all lessons apply to all enrollments
+            
+            begin
+              # Get all enrollments
+              enrollments = Enrollment.all
+              
+              # Calculate total completion percentage across all enrollments
+              if enrollments.any?
+                total_percentage = enrollments.sum(&:completion_percentage)
+                avg_completion = total_percentage / enrollments.count
+              else
+                avg_completion = 0
+              end
+            rescue => e
+              avg_completion = 0
+            end
+          %>
+          Average completion rate: <%= number_to_percentage(avg_completion, precision: 1) rescue "0.0%" %>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent activity -->
+  <div class="mt-8">
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Recent activity</h2>
+    
+    <div class="mt-4 overflow-hidden border border-gray-200 rounded-lg shadow-sm dark:border-gray-700">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-600">
+          <thead class="bg-gray-100 dark:bg-gray-700">
+            <tr>
+              <th scope="col" class="p-4 text-xs font-medium tracking-wider text-left text-gray-500 uppercase dark:text-gray-400">
+                Action
+              </th>
+              <th scope="col" class="p-4 text-xs font-medium tracking-wider text-left text-gray-500 uppercase dark:text-gray-400">
+                User
+              </th>
+              <th scope="col" class="p-4 text-xs font-medium tracking-wider text-left text-gray-500 uppercase dark:text-gray-400">
+                Details
+              </th>
+              <th scope="col" class="p-4 text-xs font-medium tracking-wider text-left text-gray-500 uppercase dark:text-gray-400">
+                Date
+              </th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200 dark:bg-gray-800 dark:divide-gray-700">
+            <% recent_enrollments = Enrollment.order(created_at: :desc).limit(5) rescue [] %>
+            <% recent_enrollments.each do |enrollment| %>
+              <tr class="hover:bg-gray-100 dark:hover:bg-gray-700">
+                <td class="p-4 text-sm font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                  <div class="flex items-center">
+                    <div class="mr-2 rounded-full bg-blue-100 p-2 dark:bg-blue-900">
+                      <svg class="w-4 h-4 text-blue-600 dark:text-blue-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"></path>
+                      </svg>
+                    </div>
+                    New Enrollment
+                  </div>
+                </td>
+                <td class="p-4 text-sm font-normal text-gray-500 whitespace-nowrap dark:text-gray-400">
+                  <%= enrollment.user.email rescue "Unknown User" %>
+                </td>
+                <td class="p-4 text-sm font-normal text-gray-500 whitespace-nowrap dark:text-gray-400">
+                  Enrolled in <%= enrollment.course.title rescue "Unknown Course" %>
+                </td>
+                <td class="p-4 text-sm font-normal text-gray-500 whitespace-nowrap dark:text-gray-400">
+                  <%= time_ago_in_words(enrollment.created_at) rescue "Unknown" %> ago
+                </td>
+              </tr>
+            <% end %>
+            
+            <% recent_completions = defined?(CompletedLesson) ? CompletedLesson.includes(enrollment: :user, lesson: {}).order(created_at: :desc).limit(5) : [] rescue [] %>
+            <% recent_completions.each do |completion| %>
+              <tr class="hover:bg-gray-100 dark:hover:bg-gray-700">
+                <td class="p-4 text-sm font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                  <div class="flex items-center">
+                    <div class="mr-2 rounded-full bg-green-100 p-2 dark:bg-green-900">
+                      <svg class="w-4 h-4 text-green-600 dark:text-green-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                      </svg>
+                    </div>
+                    Lesson Completed
+                  </div>
+                </td>
+                <td class="p-4 text-sm font-normal text-gray-500 whitespace-nowrap dark:text-gray-400">
+                  <%= completion.enrollment.user.email rescue "Unknown User" %>
+                </td>
+                <td class="p-4 text-sm font-normal text-gray-500 whitespace-nowrap dark:text-gray-400">
+                  Completed "<%= completion.lesson.title rescue "Unknown Lesson" %>"
+                </td>
+                <td class="p-4 text-sm font-normal text-gray-500 whitespace-nowrap dark:text-gray-400">
+                  <%= time_ago_in_words(completion.created_at) rescue "Unknown" %> ago
+                </td>
+              </tr>
+            <% end %>
+
+            <% if recent_enrollments.empty? && recent_completions.empty? %>
+              <tr class="hover:bg-gray-100 dark:hover:bg-gray-700">
+                <td colspan="4" class="p-4 text-sm font-normal text-center text-gray-500 dark:text-gray-400">
+                  No recent activity
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Quick actions -->
+  <div class="mt-8">
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Quick actions</h2>
+    
+    <div class="grid grid-cols-1 gap-4 mt-4 sm:grid-cols-2 lg:grid-cols-3">
+      <%= link_to new_course_path, class: "flex flex-col items-center p-4 text-center bg-white border border-gray-200 rounded-lg shadow-sm cursor-pointer dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700" do %>
+        <div class="flex items-center justify-center w-10 h-10 mb-4 bg-primary-100 rounded-full dark:bg-primary-900">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <h3 class="mb-1 text-base font-semibold text-gray-900 dark:text-white">Create a course</h3>
+        <p class="text-sm font-normal text-gray-500 dark:text-gray-400">Add a new course to your platform</p>
+      <% end %>
+      
+      <%= link_to new_admin_user_path, class: "flex flex-col items-center p-4 text-center bg-white border border-gray-200 rounded-lg shadow-sm cursor-pointer dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700" do %>
+        <div class="flex items-center justify-center w-10 h-10 mb-4 bg-blue-100 rounded-full dark:bg-blue-900">
+          <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"></path>
+          </svg>
+        </div>
+        <h3 class="mb-1 text-base font-semibold text-gray-900 dark:text-white">Add a user</h3>
+        <p class="text-sm font-normal text-gray-500 dark:text-gray-400">Create a new user account</p>
+      <% end %>
+      
+      <%= link_to admin_enrollments_path, class: "flex flex-col items-center p-4 text-center bg-white border border-gray-200 rounded-lg shadow-sm cursor-pointer dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700" do %>
+        <div class="flex items-center justify-center w-10 h-10 mb-4 bg-green-100 rounded-full dark:bg-green-900">
+          <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
+            <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
+          </svg>
+        </div>
+        <h3 class="mb-1 text-base font-semibold text-gray-900 dark:text-white">View reports</h3>
+        <p class="text-sm font-normal text-gray-500 dark:text-gray-400">Check enrollment statistics</p>
+      <% end %>
+      
+      <%= link_to new_admin_enrollment_path, class: "flex flex-col items-center p-4 text-center bg-white border border-gray-200 rounded-lg shadow-sm cursor-pointer dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700" do %>
+        <div class="flex items-center justify-center w-10 h-10 mb-4 bg-purple-100 rounded-full dark:bg-purple-900">
+          <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"></path>
+          </svg>
+        </div>
+        <h3 class="mb-1 text-base font-semibold text-gray-900 dark:text-white">Create enrollment</h3>
+        <p class="text-sm font-normal text-gray-500 dark:text-gray-400">Enroll a user in a course</p>
+      <% end %>
+    </div>
+  </div>
+</div> 

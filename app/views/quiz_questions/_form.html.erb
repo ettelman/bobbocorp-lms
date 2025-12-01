@@ -1,0 +1,118 @@
+<%= form_with(model: [@quiz.chapter.course, @quiz.chapter, @quiz, question], 
+              url: question.new_record? ? 
+                course_chapter_quiz_questions_path(@quiz.chapter.course, @quiz.chapter, @quiz) :
+                course_chapter_quiz_question_path(@quiz.chapter.course, @quiz.chapter, @quiz, question),
+              class: "space-y-6",
+              data: { controller: "quiz-question" }) do |f| %>
+  <% if question.errors.any? %>
+    <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-red-900/50 dark:text-red-400">
+      <h2><%= pluralize(question.errors.count, "error") %> prohibited this question from being saved:</h2>
+      <ul class="list-disc list-inside">
+        <% question.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :question_type, class: "block mb-2 text-sm font-medium text-gray-900 dark:text-white" %>
+    <%= f.select :question_type,
+      options_for_select([
+        ['Multiple Choice', 'multiple_choice'],
+        ['Short Answer', 'short_answer']
+      ], question.question_type),
+      { include_blank: 'Select question type' },
+      {
+        class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500",
+        data: { 
+          "quiz-question-target": "typeSelect",
+          action: "change->quiz-question#typeChanged"
+        }
+      }
+    %>
+  </div>
+
+  <div>
+    <%= f.label :question, class: "block mb-2 text-sm font-medium text-gray-900 dark:text-white" %>
+    <%= f.text_area :question, rows: 3, class: "block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" %>
+  </div>
+
+  <%# Multiple Choice Options %>
+  <div id="multiple-choice-options" class="<%= 'hidden' if !question.question_type || question.question_type != 'multiple_choice' %>" 
+       data-quiz-question-target="multipleChoiceOptions">
+    <div class="mb-4">
+      <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Options</label>
+      <div class="space-y-3">
+        <% options = question.options || Array.new(4, '') %>
+        <% %w[A B C D].each_with_index do |letter, i| %>
+          <div class="flex items-center space-x-2">
+            <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-100 dark:bg-gray-700 rounded-lg text-gray-700 dark:text-gray-300 font-medium">
+              <%= letter %>
+            </span>
+            <%= text_field_tag 'quiz_question[options][]', options[i], 
+                class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500",
+                placeholder: "Option #{letter}" %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="mt-4">
+        <%= f.label :correct_answer, class: "block mb-2 text-sm font-medium text-gray-900 dark:text-white" %>
+        <%= f.select :correct_answer,
+          options_for_select([
+            ['Option A', 'A'],
+            ['Option B', 'B'],
+            ['Option C', 'C'],
+            ['Option D', 'D']
+          ], question.correct_answer),
+          { include_blank: 'Select correct answer' },
+          {
+            class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+          }
+        %>
+      </div>
+    </div>
+  </div>
+
+  <%# Short Answer Section %>
+  <div id="short-answer-section" class="<%= 'hidden' if !question.question_type || question.question_type != 'short_answer' %>"
+       data-quiz-question-target="shortAnswerSection">
+    <div class="mb-4">
+      <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Student Answer Box Preview</label>
+      <div class="rounded-lg border border-gray-200 dark:border-gray-600">
+        <div class="p-4 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-600">
+          <div class="text-sm text-gray-500 dark:text-gray-400">Students will see a text area like this:</div>
+        </div>
+        <div class="p-4">
+          <textarea disabled rows="6" 
+                    class="block p-2.5 w-full text-sm bg-gray-50 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-300"
+                    placeholder="Student answer will be entered here..."></textarea>
+        </div>
+      </div>
+      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+        Short answer questions need to be manually reviewed and graded by the course instructor.
+      </p>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :explanation, class: "block mb-2 text-sm font-medium text-gray-900 dark:text-white" %>
+    <%= f.text_area :explanation, rows: 3, 
+        class: "block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500",
+        placeholder: question.question_type == 'multiple_choice' ? 
+          "Explain why this answer is correct. This will be shown to students after they complete the quiz." :
+          "Add any grading guidelines or notes for reviewing this short answer question." %>
+  </div>
+
+  <div>
+    <%= f.label :points, class: "block mb-2 text-sm font-medium text-gray-900 dark:text-white" %>
+    <%= f.number_field :points, min: 1, value: question.points || 1, class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" %>
+  </div>
+
+  <div class="flex justify-end space-x-4">
+    <%= link_to "Cancel", course_chapter_quiz_path(@quiz.chapter.course, @quiz.chapter, @quiz), 
+        class: "text-white bg-gray-700 hover:bg-gray-800 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-800" %>
+    <%= f.submit class: "text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800" %>
+  </div>
+<% end %> 

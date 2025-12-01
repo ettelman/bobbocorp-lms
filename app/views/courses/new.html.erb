@@ -1,0 +1,38 @@
+<div class="bg-gray-900 min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    <div class="bg-gray-800 rounded-lg shadow-xl border border-gray-700">
+      <!-- Header with back button -->
+      <div class="px-6 py-5 border-b border-gray-700 flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-white">Create New Course</h1>
+        <%= link_to courses_path, class: "flex items-center text-gray-400 hover:text-white transition-colors" do %>
+          <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          <span>Back to Courses</span>
+        <% end %>
+      </div>
+      
+      <!-- Form Section -->
+      <div class="p-8">
+        <!-- Info box -->
+        <div class="bg-blue-900/30 border border-blue-700/50 rounded-lg p-4 mb-8">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-blue-300">Course Creation Guidelines</h3>
+              <div class="mt-2 text-sm text-blue-200">
+                <p>Courses you create will be assigned to you as the instructor. Only published courses will be visible to students.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <%= render "form", course: @course %>
+      </div>
+    </div>
+  </div>
+</div>

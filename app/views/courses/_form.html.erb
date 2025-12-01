@@ -1,0 +1,113 @@
+<%= form_with(model: course, class: "space-y-8") do |form| %>
+  <% if course.errors.any? %>
+    <div class="p-4 mb-6 text-sm rounded-lg bg-red-900/30 border border-red-700/50 text-red-300">
+      <h3 class="font-medium mb-1"><%= pluralize(course.errors.count, "error") %> prohibited this course from being saved:</h3>
+      <ul class="list-disc list-inside space-y-1">
+        <% course.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-8">
+    <!-- Title Field -->
+    <div>
+      <%= form.label :title, class: "block mb-2 text-sm font-medium text-white" %>
+      <%= form.text_field :title, placeholder: "Enter course title", class: "bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3" %>
+      <p class="mt-1 text-xs text-gray-400">A clear, descriptive title helps students find your course</p>
+    </div>
+
+    <!-- Description Field -->
+    <div>
+      <%= form.label :description, class: "block mb-2 text-sm font-medium text-white" %>
+      <%= form.text_area :description, rows: 6, placeholder: "Describe what students will learn in this course", class: "bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3" %>
+      <p class="mt-1 text-xs text-gray-400">Minimum 10 characters, maximum 1000 characters</p>
+    </div>
+
+    <!-- Status Field with custom styling -->
+    <div>
+      <%= form.label :status, class: "block mb-2 text-sm font-medium text-white" %>
+      <div class="relative">
+        <%= form.select :status, 
+                     Course.statuses.keys.map { |s| [s.titleize, s] }, 
+                     {}, 
+                     { class: "bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 appearance-none" } %>
+        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+      </div>
+      <p class="mt-1 text-xs text-gray-400">
+        <span class="font-semibold text-gray-300">Draft:</span> Only visible to you<br>
+        <span class="font-semibold text-gray-300">Published:</span> Available to all users<br>
+        <span class="font-semibold text-gray-300">Archived:</span> No longer active but still accessible to enrolled students
+      </p>
+    </div>
+
+    <!-- Public Course Toggle -->
+    <div>
+      <div class="flex items-center mb-2">
+        <%= form.check_box :public, class: "w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 rounded focus:ring-blue-600 focus:ring-2 mr-2" %>
+        <%= form.label :public, "Make this course publicly available to all registered users", class: "text-sm font-medium text-white" %>
+      </div>
+      <p class="text-xs text-gray-400 pl-6">
+        If checked, any registered user can access this course without enrollment.<br>
+        If unchecked, users will need to be enrolled by an administrator.
+      </p>
+    </div>
+
+    <!-- Completion Bonus Field -->
+    <div>
+      <%= form.label :completion_bonus, "Completion Bonus Points", class: "block mb-2 text-sm font-medium text-white" %>
+      <%= form.number_field :completion_bonus, min: 0, max: 1000, class: "bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3" %>
+      <p class="mt-1 text-xs text-gray-400">Points awarded to students when they complete the entire course</p>
+    </div>
+
+    <!-- Thumbnail Field -->
+    <div>
+      <%= form.label :thumbnail, class: "block mb-2 text-sm font-medium text-white" %>
+      <div class="flex flex-col md:flex-row md:items-center gap-4">
+        <% if course.thumbnail.attached? %>
+          <div class="bg-gray-900 p-2 rounded-md border border-gray-700">
+            <% begin %>
+              <%= image_tag course.thumbnail, class: "w-36 h-36 object-cover rounded-md" %>
+            <% rescue => e %>
+              <div class="w-36 h-36 flex items-center justify-center bg-gray-800 rounded-md">
+                <svg class="w-10 h-10 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+            <% end %>
+            <p class="mt-2 text-xs text-center text-gray-400">Current thumbnail</p>
+          </div>
+        <% end %>
+
+        <label class="flex flex-col items-center justify-center w-full h-36 border-2 border-gray-600 border-dashed rounded-lg cursor-pointer bg-gray-700 hover:bg-gray-600 transition-colors">
+          <div class="flex flex-col items-center justify-center py-5 px-4 text-center">
+            <svg class="w-8 h-8 mb-3 text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
+            </svg>
+            <p class="mb-1 text-sm text-gray-300"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+            <p class="text-xs text-gray-400">PNG, JPG or GIF (MAX. 5MB)</p>
+          </div>
+          <%= form.file_field :thumbnail, class: "hidden", accept: "image/*", direct_upload: true %>
+        </label>
+      </div>
+      <p class="mt-1 text-xs text-gray-400">A compelling thumbnail increases student engagement</p>
+    </div>
+  </div>
+
+  <div class="pt-4 border-t border-gray-700 mt-8">
+    <div class="flex flex-col sm:flex-row items-center justify-end gap-4">
+      <% if course.persisted? %>
+        <%= link_to "Cancel", course_path(course), class: "w-full sm:w-auto text-gray-300 bg-gray-700 hover:bg-gray-600 focus:ring-4 focus:ring-gray-700 rounded-lg text-sm px-5 py-3 text-center transition-colors" %>
+      <% else %>
+        <%= link_to "Cancel", courses_path, class: "w-full sm:w-auto text-gray-300 bg-gray-700 hover:bg-gray-600 focus:ring-4 focus:ring-gray-700 rounded-lg text-sm px-5 py-3 text-center transition-colors" %>
+      <% end %>
+      
+      <%= form.submit class: "w-full sm:w-auto text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-800 font-medium rounded-lg text-sm px-5 py-3 text-center transition-colors" %>
+    </div>
+  </div>
+<% end %> 

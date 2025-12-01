@@ -1,0 +1,183 @@
+<div class="bg-gray-900 min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">
+        <%= @course.title %>
+        - Chapters
+      </h1>
+      <p class="mt-4 max-w-4xl mb-8 mx-auto text-xl text-gray-300">
+        Browse all chapters in this course
+      </p>
+
+      <% if user_signed_in? && current_user == @course.instructor %>
+        <div class="mt-8">
+          <%= link_to new_course_chapter_path(@course), class: "inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" do %>
+            <svg
+              class="w-5 h-5 mr-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4v16m8-8H4"
+              ></path>
+            </svg>
+            Add New Chapter
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+    <!-- Chapter Grid -->
+    <% if @chapters.any? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% @chapters.each do |chapter| %>
+          <div
+            class="
+              bg-gray-800 border border-gray-700 rounded-lg overflow-hidden shadow-lg
+              transition-all duration-300 hover:shadow-2xl hover:transform
+              hover:-translate-y-1
+            "
+          >
+            <!-- Chapter Image or Icon -->
+            <div class="h-48 bg-gradient-to-br from-gray-800 to-gray-700 relative flex items-center justify-center">
+              <div class="text-center">
+                <div class="mb-2">
+                  <svg class="w-12 h-12 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                  </svg>
+                </div>
+                <p class="text-gray-400 text-sm">Chapter <%= chapter.position %></p>
+                <p class="text-gray-300 font-medium mt-1"><%= pluralize(chapter.lessons.count, 'Lesson') %></p>
+              </div>
+            </div>
+            <!-- Chapter Content -->
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-white mb-2 line-clamp-1">
+                <%= chapter.title %>
+              </h3>
+
+              <p class="text-gray-300 mb-4 line-clamp-2 min-h-[3rem]">
+                <%= truncate(chapter.description, length: 120) %>
+              </p>
+              <!-- Chapter Details -->
+              <div class="flex items-center justify-between text-sm text-gray-400 mb-4">
+                <div class="flex items-center">
+                  <svg
+                    class="w-4 h-4 mr-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                    ></path>
+                  </svg>
+                  <%= pluralize(chapter.lessons.count, "lesson") %>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex justify-between">
+                <%= link_to "View Chapter",
+                course_chapter_path(@course, chapter),
+                class:
+                  "inline-flex items-center justify-center px-5 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-700 hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+
+                <% if user_signed_in? && current_user == @course.instructor %>
+                  <%= link_to edit_course_chapter_path(@course, chapter), class: "inline-flex items-center justify-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-gray-700 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500" do %>
+                    <svg
+                      class="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                      ></path>
+                    </svg>
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <!-- Empty State -->
+      <div class="bg-gray-800 border border-gray-700 rounded-lg p-10 text-center">
+        <svg
+          class="mx-auto h-12 w-12 text-gray-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1"
+            d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"
+          ></path>
+        </svg>
+        <h3 class="mt-4 text-xl font-medium text-white">No Chapters Available</h3>
+        <p class="mt-2 text-gray-400">This course doesn't have any chapters yet.</p>
+
+        <% if user_signed_in? && current_user == @course.instructor %>
+          <div class="mt-6">
+            <%= link_to new_course_chapter_path(@course), class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" do %>
+              <svg
+                class="-ml-1 mr-2 h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                ></path>
+              </svg>
+              Add Chapter
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="mt-8 flex justify-center">
+      <%= link_to course_path(@course), class: "inline-flex items-center justify-center h-10 px-4 font-medium tracking-wide text-gray-200 transition duration-200 rounded-lg bg-gray-700 hover:bg-gray-600 focus:shadow-outline focus:outline-none" do %>
+        <svg
+          class="w-4 h-4 mr-2"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          ></path>
+        </svg>
+        Back to Course
+      <% end %>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,103 @@
+<div class="relative overflow-hidden bg-gradient-to-br from-gray-900 to-gray-800 min-h-screen">
+  <div class="absolute inset-0 bg-grid-gray-900/[0.04] bg-[size:24px_24px] [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+
+  <div class="relative px-4 py-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-md md:px-24 lg:px-8 lg:py-20">
+    <div class="flex flex-col p-8 bg-gray-800 border border-gray-700 shadow-xl rounded-2xl">
+      <div class="flex justify-between pb-6 border-b border-gray-700">
+        <h2 class="text-2xl font-bold text-white"><%= t('.title', resource: resource.model_name.human) %></h2>
+        
+        <div class="flex items-center">
+          <% if resource.avatar.attached? %>
+            <div class="relative mr-3">
+              <%= image_tag resource.avatar.variant(resize_to_fill: [48, 48]), class: "rounded-full w-12 h-12 object-cover border-2 border-gray-700" %>
+            </div>
+          <% else %>
+            <div class="relative inline-flex items-center justify-center w-12 h-12 overflow-hidden bg-gray-700 rounded-full mr-3">
+              <span class="font-medium text-gray-300 text-xl"><%= resource.email[0..1].upcase %></span>
+            </div>
+          <% end %>
+          
+          <div>
+            <p class="text-sm font-medium text-gray-300"><%= resource.email %></p>
+            <p class="text-xs text-gray-500"><%= resource.points %> points</p>
+          </div>
+        </div>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "mt-6", multipart: true }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <div class="mb-6">
+              <%= f.label :email, class: "block mb-2 text-sm font-medium text-white" %>
+              <%= f.email_field :email, autocomplete: "email", class: "bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" %>
+            </div>
+
+            <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+              <div class="mb-6">
+                <p class="text-sm text-yellow-500"><%= t('.currently_waiting_confirmation_for_email', email: resource.unconfirmed_email) %></p>
+              </div>
+            <% end %>
+
+            <div class="mb-6">
+              <%= f.label :password, class: "block mb-2 text-sm font-medium text-white" %>
+              <%= f.password_field :password, autocomplete: "new-password", class: "bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" %>
+              <p class="mt-1 text-xs text-gray-400"><%= t('.leave_blank_if_you_don_t_want_to_change_it') %></p>
+              <% if @minimum_password_length %>
+                <p class="mt-1 text-xs text-gray-400"><%= t('devise.shared.minimum_password_length', count: @minimum_password_length) %></p>
+              <% end %>
+            </div>
+
+            <div class="mb-6">
+              <%= f.label :password_confirmation, class: "block mb-2 text-sm font-medium text-white" %>
+              <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" %>
+            </div>
+          </div>
+
+          <div>
+            <div class="mb-6">
+              <%= f.label :current_password, class: "block mb-2 text-sm font-medium text-white" %>
+              <%= f.password_field :current_password, autocomplete: "current-password", class: "bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" %>
+              <p class="mt-1 text-xs text-gray-400"><%= t('.we_need_your_current_password_to_confirm_your_changes') %></p>
+            </div>
+
+            <div class="mb-6">
+              <%= f.label :avatar, class: "block mb-2 text-sm font-medium text-white" %>
+              <div class="flex items-center space-x-4">
+                <% if resource.avatar.attached? %>
+                  <%= image_tag resource.avatar.variant(resize_to_fill: [100, 100]), class: "rounded-full w-24 h-24 object-cover border-2 border-gray-700" %>
+                <% else %>
+                  <div class="relative inline-flex items-center justify-center w-24 h-24 overflow-hidden bg-gray-700 rounded-full">
+                    <span class="font-medium text-gray-300 text-4xl"><%= resource.email[0..1].upcase %></span>
+                  </div>
+                <% end %>
+                
+                <div class="flex-1">
+                  <%= f.file_field :avatar, 
+                                  accept: "image/png,image/jpeg,image/gif", 
+                                  class: "w-full text-sm text-gray-400 bg-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer border border-gray-600 rounded-lg" %>
+                  <p class="mt-1 text-xs text-gray-400">PNG, JPG or GIF (max 5MB)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mt-8 pt-6 border-t border-gray-700">
+          <div>
+            <%= link_to t('devise.shared.links.back'), :back, class: "text-sm text-blue-500 hover:underline" %>
+          </div>
+          
+          <div class="flex space-x-4">
+            <%= f.submit t('.update'), class: "px-5 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg focus:outline-none focus:ring-4 focus:ring-blue-800 transition-colors duration-300" %>
+            
+            <%= link_to t('.cancel_my_account'), registration_path(resource_name), 
+                data: { turbo_method: :delete, turbo_confirm: t('.are_you_sure') }, 
+                class: "px-5 py-2.5 text-sm font-medium text-red-500 hover:text-white border border-red-500 hover:bg-red-600 rounded-lg focus:outline-none focus:ring-4 focus:ring-red-900 transition-colors duration-300" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div> 

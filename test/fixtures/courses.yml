@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  description: Sample course one description
+  instructor: one
+  status: 1
+
+two:
+  title: MyString
+  description: Sample course two description
+  instructor: two
+  status: 1

@@ -1,0 +1,90 @@
+<% content_for :title, "Sign Up" %>
+
+<div class="flex min-h-[calc(100vh-80px)] flex-col items-center justify-center px-6 py-12">
+  <div class="w-full max-w-md">
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl font-bold leading-tight tracking-tight text-gray-900 md:text-3xl dark:text-white">
+        Create an account
+      </h1>
+      <p class="mt-2 text-gray-600 dark:text-gray-400">
+        Join our community today
+      </p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md dark:bg-gray-800 p-8">
+      <% if flash[:alert] %>
+        <div class="p-4 mb-6 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+          <%= flash[:alert] %>
+        </div>
+      <% end %>
+
+      <% if flash[:notice] %>
+        <div class="p-4 mb-6 text-sm text-green-800 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400" role="alert">
+          <%= flash[:notice] %>
+        </div>
+      <% end %>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), data: { turbo: false }) do |f| %>
+        <% if resource.errors.any? %>
+          <div class="p-4 mb-6 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+            <h2 class="font-medium">
+              <%= I18n.t("errors.messages.not_saved",
+                        count: resource.errors.count,
+                        resource: resource.class.model_name.human.downcase)
+              %>
+            </h2>
+            <ul class="mt-1.5 list-disc list-inside">
+              <% resource.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="mb-4">
+          <%= f.label :email, class: "block mb-2 text-sm font-medium text-gray-900 dark:text-white" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", 
+                          class: "bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500", 
+                          placeholder: "name@company.com" %>
+        </div>
+
+        <div class="mb-4">
+          <%= f.label :password, class: "block mb-2 text-sm font-medium text-gray-900 dark:text-white" %>
+          <% if @minimum_password_length %>
+          <span class="text-xs text-gray-500 dark:text-gray-400">(<%= @minimum_password_length %> characters minimum)</span>
+          <% end %>
+          <%= f.password_field :password, autocomplete: "new-password",
+                             class: "bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
+                             placeholder: "••••••••" %>
+        </div>
+
+        <div class="mb-6">
+          <%= f.label :password_confirmation, class: "block mb-2 text-sm font-medium text-gray-900 dark:text-white" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password",
+                             class: "bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
+                             placeholder: "••••••••" %>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex items-start">
+            <div class="flex items-center h-5">
+              <input id="terms" aria-describedby="terms" type="checkbox" class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800" required>
+            </div>
+            <div class="ml-3 text-sm">
+              <label for="terms" class="font-light text-gray-500 dark:text-gray-300">I accept the <a class="font-medium text-blue-600 hover:underline dark:text-blue-500" href="#">Terms and Conditions</a></label>
+            </div>
+          </div>
+        </div>
+
+        <%= f.submit "Sign up", class: "w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" %>
+
+        <div class="mt-6 text-center">
+          <p class="text-sm font-light text-gray-500 dark:text-gray-400">
+            Already have an account? 
+            <%= link_to "Sign in", new_session_path(resource_name), class: "font-medium text-blue-600 hover:underline dark:text-blue-500" %>
+          </p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div> 

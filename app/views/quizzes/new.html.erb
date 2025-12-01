@@ -1,0 +1,14 @@
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <div class="mb-8">
+    <div class="flex justify-between items-start">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Create New Quiz</h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400">
+          Add a quiz to <%= @chapter.title %>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <%= render 'form', quiz: @quiz %>
+</div> 
