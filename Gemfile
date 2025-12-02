@@ -78,4 +78,4 @@ gem "trix-rails", "~> 2.4"
 # Markdown parsing and rendering
 gem "redcarpet", "~> 3.6"
 gem "rouge", "~> 4.2" # Syntax highlighting for code blocks
-gem "nokogiri", "~> 1.16" # HTML sanitization/processing for markdown helper
+gem "nokogiri", "~> 1.18" # HTML sanitization/processing for markdown helper
